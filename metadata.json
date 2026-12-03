@@ -1,0 +1,6 @@
+{
+  "name": "WAR ZONE 3D",
+  "description": "Тактический 3D-шутер от первого лица на военной базе с пятью видами оружия, волнами врагов и полным исходным кодом на Python.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

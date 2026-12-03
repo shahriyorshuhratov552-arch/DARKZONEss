@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0d1014" />
+  <rect x="28" y="28" width="456" height="456" rx="72" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="8" />
+  <!-- Tactical Reticle Ring -->
+  <circle cx="256" cy="256" r="144" fill="none" stroke="#f59e0b" stroke-width="18" />
+  <circle cx="256" cy="256" r="102" fill="#131820" stroke="#e7e5e4" stroke-opacity="0.2" stroke-width="4" />
+  <!-- Reticle Crosshair Arms -->
+  <rect x="246" y="64" width="20" height="70" rx="4" fill="#f59e0b" />
+  <rect x="246" y="378" width="20" height="70" rx="4" fill="#f59e0b" />
+  <rect x="64" y="246" width="70" height="20" rx="4" fill="#f59e0b" />
+  <rect x="378" y="246" width="70" height="20" rx="4" fill="#f59e0b" />
+  <!-- Center Tactical Diamond -->
+  <polygon points="256,192 316,256 256,320 196,256" fill="#f59e0b" />
+  <polygon points="256,216 292,256 256,296 220,256" fill="#0d1014" />
+  <circle cx="256" cy="256" r="14" fill="#f59e0b" />
+</svg>
