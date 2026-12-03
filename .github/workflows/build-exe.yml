@@ -1,0 +1,64 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Locate package.json
+        id: locate
+        shell: pwsh
+        run: |
+          if (Test-Path "package.json") {
+            echo "dir=." >> $env:GITHUB_OUTPUT
+          } else {
+            $found = Get-ChildItem -Recurse -Depth 3 -Filter "package.json" | Where-Object { $_.FullName -notmatch "node_modules" } | Select-Object -First 1
+            if ($found) {
+              $rel = (Resolve-Path -Relative $found.DirectoryName) -replace '\\', '/'
+              echo "Found package.json in subfolder: $rel"
+              echo "dir=$rel" >> $env:GITHUB_OUTPUT
+            } else {
+              Write-Error "package.json topilmadi! GitHub repozitoriyga barcha loyiha fayllarini (package.json, src/, public/, electron/, electron-builder.json, index.html, vite.config.ts) yuklang."
+              exit 1
+            }
+          }
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: npm install
+
+      - name: Build web production bundle
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: npm run build
+
+      - name: Install Electron & Electron Builder
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: npm install --no-save electron electron-builder
+
+      - name: Package Windows EXE
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: npx electron-builder --win --config electron-builder.json
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DARKZONE-Windows-EXE
+          path: ${{ steps.locate.outputs.dir }}/release/*.exe
+          if-no-files-found: error
